@@ -1082,5 +1082,71 @@ section.hero.ro-hero.op-hero > .wrap{padding-top:clamp(36px,5vw,64px) !important
     <span><a href="mailto:faranellos@gmail.com">faranellos@gmail.com</a> · <a href="https://www.linkedin.com/in/sfaranello/">LinkedIn</a></span>
   </div>
 </footer>
+
+<!-- CONTACT POPUP -->
+<div class="cf-overlay" id="cf" hidden>
+  <div class="cf-box" role="dialog" aria-modal="true" aria-labelledby="cf-title">
+    <div class="cf-head"><h2 id="cf-title">Let’s Talk</h2><button type="button" class="cf-x" aria-label="Close">×</button></div>
+    <form class="cf-form" id="cf-form" novalidate>
+      <input type="hidden" name="access_key" value="59e66c30-8e6d-42c0-b8dc-78b3fe45e205">
+      <input type="hidden" name="subject" value="New message from sfaranello.com">
+      <input type="hidden" name="from_name" value="sfaranello.com">
+      <input type="checkbox" name="botcheck" class="cf-hp" tabindex="-1" autocomplete="off">
+      <label>Name<input type="text" name="name" required autocomplete="name"></label>
+      <label>Email<input type="email" name="email" required autocomplete="email"></label>
+      <label>Message<textarea name="message" rows="5" required></textarea></label>
+      <p class="cf-err" role="alert" hidden></p>
+      <button type="submit" class="btn btn--gold cf-send">Send Message</button>
+      <p class="cf-alt">Or email me directly at <a href="mailto:faranellos@gmail.com">faranellos@gmail.com</a></p>
+    </form>
+    <div class="cf-done" hidden>
+      <h3>Thanks for reaching out.</h3>
+      <p>Your message is on its way. I’ll get back to you&nbsp;soon.</p>
+      <button type="button" class="btn btn--gold cf-close2">Close</button>
+    </div>
+  </div>
+</div>
+<style>
+.cf-overlay{position:fixed;inset:0;background:rgba(10,10,10,.6);display:flex;align-items:center;justify-content:center;padding:20px;z-index:1000}
+.cf-overlay[hidden]{display:none}
+.cf-box{background:#fff;border-radius:12px;width:100%;max-width:480px;max-height:92vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35);font-family:inherit}
+.cf-head{background:#0a0a0a;color:#fff;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;border-radius:12px 12px 0 0}
+.cf-head h2{margin:0;font-size:1.3rem;color:#fff}
+.cf-x{background:none;border:0;color:#fff;font-size:1.8rem;line-height:1;cursor:pointer;padding:0 4px}
+.cf-x:hover{color:#f5b829}
+.cf-form,.cf-done{padding:22px}
+.cf-form label{display:block;font-size:.85rem;font-weight:700;color:#0a0a0a;margin-bottom:14px}
+.cf-form input,.cf-form textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px 12px;border:1px solid #d4cfc4;border-radius:6px;font:inherit;font-size:.95rem;font-weight:400}
+.cf-form input:focus,.cf-form textarea:focus{outline:2px solid #f5b829;outline-offset:0;border-color:#f5b829}
+.cf-box .cf-hp{display:none !important}
+.cf-send{width:100%;justify-content:center;margin-top:4px;border:0;cursor:pointer}
+.cf-send[disabled]{opacity:.6;cursor:wait}
+.cf-err{color:#b3261e;font-size:.85rem;margin:0 0 10px}
+.cf-alt{font-size:.8rem;color:#6b665c;text-align:center;margin:14px 0 0}
+.cf-alt a{color:#8f6500}
+.cf-done{text-align:center}
+.cf-done h3{margin:6px 0 8px;font-size:1.15rem}
+.cf-done p{color:#4a463e;margin:0 0 18px}
+</style>
+<script>
+(function(){
+  var o=document.getElementById('cf'),f=document.getElementById('cf-form'),d=o.querySelector('.cf-done'),e=o.querySelector('.cf-err'),s=o.querySelector('.cf-send'),last;
+  function open(ev){ev.preventDefault();last=document.activeElement;f.hidden=false;d.hidden=true;e.hidden=true;o.hidden=false;document.body.style.overflow='hidden';setTimeout(function(){f.querySelector('input[name=name]').focus()},30)}
+  function close(){o.hidden=true;document.body.style.overflow='';if(last)last.focus()}
+  document.querySelectorAll('a[href^="mailto:faranellos@gmail.com"]').forEach(function(a){if(!a.closest('.cf-box')&&/email me/i.test(a.textContent))a.addEventListener('click',open)});
+  o.querySelector('.cf-x').addEventListener('click',close);o.querySelector('.cf-close2').addEventListener('click',close);
+  o.addEventListener('click',function(ev){if(ev.target===o)close()});
+  document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!o.hidden)close()});
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();e.hidden=true;
+    if(!f.checkValidity()){e.textContent='Please fill in your name, a valid email, and a message.';e.hidden=false;return}
+    s.disabled=true;s.textContent='Sending…';
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))})
+    .then(function(r){return r.json()}).then(function(j){if(j.success){f.reset();f.hidden=true;d.hidden=false}else{throw 0}})
+    .catch(function(){e.innerHTML='Something went wrong. Please email me at <a href="mailto:faranellos@gmail.com">faranellos@gmail.com</a>.';e.hidden=false})
+    .finally(function(){s.disabled=false;s.textContent='Send Message'});
+  });
+})();
+</script>
 </body>
 </html>
