@@ -1104,13 +1104,13 @@ section.hero.ro-hero.op-hero > .wrap{padding-top:clamp(36px,5vw,64px) !important
   <div class="wrap">
     <h2 class="h-sec wide" id="final-title">Let’s Talk.</h2>
     <p class="lead-in c-center c-balance" style="max-width:62ch">Whether you’re hiring for a research leadership role, looking to raise the bar on your company’s research, or just want to get to know me, I’d love to hear from&nbsp;you.</p>
-    <div class="actions center"><a class="btn btn--gold btn--onwhite" href="mailto:faranellos@gmail.com">Email Me</a><a class="btn btn--outline" href="https://calendly.com/faranellos/book-a-call" target="_blank" rel="noopener">Book a Call</a></div>
+    <div class="actions center"><a class="btn btn--gold btn--onwhite" href="#contact" data-cf>Email Me</a><a class="btn btn--outline" href="https://calendly.com/faranellos/book-a-call" target="_blank" rel="noopener">Book a Call</a></div>
   </div>
 </section>
 <footer class="foot">
   <div class="wrap">
     <span>Scott Faranello, © 2026</span>
-    <span><a href="mailto:faranellos@gmail.com">faranellos@gmail.com</a> · <a href="https://www.linkedin.com/in/sfaranello/">LinkedIn</a></span>
+    <span><a href="https://www.linkedin.com/in/sfaranello/" target="_blank" rel="noopener">LinkedIn</a></span>
   </div>
 </footer>
 
@@ -1128,7 +1128,6 @@ section.hero.ro-hero.op-hero > .wrap{padding-top:clamp(36px,5vw,64px) !important
       <label>Message<textarea name="message" rows="5" required></textarea></label>
       <p class="cf-err" role="alert" hidden></p>
       <button type="submit" class="btn btn--gold cf-send">Send Message</button>
-      <p class="cf-alt">Or email me directly at <a href="mailto:faranellos@gmail.com">faranellos@gmail.com</a></p>
     </form>
     <div class="cf-done" hidden>
       <h3>Thanks for reaching out.</h3>
@@ -1164,7 +1163,7 @@ section.hero.ro-hero.op-hero > .wrap{padding-top:clamp(36px,5vw,64px) !important
   var o=document.getElementById('cf'),f=document.getElementById('cf-form'),d=o.querySelector('.cf-done'),e=o.querySelector('.cf-err'),s=o.querySelector('.cf-send'),last;
   function open(ev){ev.preventDefault();last=document.activeElement;f.hidden=false;d.hidden=true;e.hidden=true;o.hidden=false;document.body.style.overflow='hidden';setTimeout(function(){f.querySelector('input[name=name]').focus()},30)}
   function close(){o.hidden=true;document.body.style.overflow='';if(last)last.focus()}
-  document.querySelectorAll('a[href^="mailto:faranellos@gmail.com"]').forEach(function(a){if(!a.closest('.cf-box')&&/email me/i.test(a.textContent))a.addEventListener('click',open)});
+  document.querySelectorAll('a[data-cf]').forEach(function(a){a.addEventListener('click',open)});
   o.querySelector('.cf-x').addEventListener('click',close);o.querySelector('.cf-close2').addEventListener('click',close);
   o.addEventListener('click',function(ev){if(ev.target===o)close()});
   document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!o.hidden)close()});
@@ -1174,7 +1173,7 @@ section.hero.ro-hero.op-hero > .wrap{padding-top:clamp(36px,5vw,64px) !important
     s.disabled=true;s.textContent='Sending…';
     fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))})
     .then(function(r){return r.json()}).then(function(j){if(j.success){f.reset();f.hidden=true;d.hidden=false}else{throw 0}})
-    .catch(function(){e.innerHTML='Something went wrong. Please email me at <a href="mailto:faranellos@gmail.com">faranellos@gmail.com</a>.';e.hidden=false})
+    .catch(function(){var m=['faranellos','gmail.com'].join('@');e.innerHTML='Something went wrong. Please email me at <a href="mailto:'+m+'">'+m+'</a>.';e.hidden=false})
     .finally(function(){s.disabled=false;s.textContent='Send Message'});
   });
 })();
